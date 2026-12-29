@@ -47,3 +47,25 @@ with sync_playwright() as pw:
  p.wait_for_function('patches.length===33')
  assert not errors,errors
  print('OK')
+ p.set_viewport_size(dict(width=390,height=844))
+ p.wait_for_timeout(200)
+ session=p.context.new_cdp_session(p)
+ def touch(kind,points):
+  session.send('Input.dispatchTouchEvent',dict(type='touch'+kind,touchPoints=points))
+ def point(selector,n):
+  r=p.locator(selector).first.bounding_box()
+  return dict(x=r['x']+r['width']*.45,y=r['y']+r['height']*.8,id=n,force=.72)
+ k=point('.key',1)
+ pad=point('#pad',2)
+ touch('Start',[k])
+ touch('Start',[k,pad])
+ k['x']+=36
+ k['y']-=20
+ touch('Move',[k,pad])
+ assert p.evaluate('''() => {
+ let n=[...notes.values()][0]
+ return n.amp>.7&&n.bend>.6&&n.slide>0&&values[0]<.5
+ }''')
+ touch('End',[])
+ assert p.evaluate('notes.size===0')
+ print('Multitouch OK')

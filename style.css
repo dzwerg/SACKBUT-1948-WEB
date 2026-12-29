@@ -408,3 +408,24 @@ dialog::backdrop {
     padding-block: 8px;
   }
 }
+@media (max-width: 680px) and (max-height: 740px) {
+  header,
+  nav,
+  aside,
+  section {
+    padding-block: 5px;
+  }
+  article {
+    height: 80px;
+  }
+  #keys {
+    height: 18vh;
+  }
+  button,
+  select {
+    padding: 7px 5px;
+  }
+  footer {
+    margin: 4px 0;
+  }
+}

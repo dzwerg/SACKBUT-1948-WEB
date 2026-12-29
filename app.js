@@ -50,14 +50,14 @@ const factory = [
 }));
 const read = (k, d) => {
   try {
-    return JSON.parse(localStorage[k]);
+    return JSON.parse(localStorage["sackbut1948." + k]);
   } catch {
     return d;
   }
 };
 const write = (k, v) => {
   try {
-    localStorage[k] = JSON.stringify(v);
+    localStorage["sackbut1948." + k] = JSON.stringify(v);
     return true;
   } catch {
     msg("Speicher nicht verfügbar");
