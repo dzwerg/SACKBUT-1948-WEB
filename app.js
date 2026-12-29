@@ -79,10 +79,12 @@ let patches = factory.concat(read("sounds", [])),
 const notes = new Map(),
   bank = id("bank"),
   pad = id("pad");
+let lastPitch = 60;
 function sync() {
   let n = Array.from(notes.values()).pop();
+  if (n) lastPitch = n.key + 12 * octave + (n.bend || 0);
   node?.port.postMessage({
-    note: (n?.key ?? 60) + 12 * octave + (n?.bend || 0),
+    note: lastPitch,
     amp: n ? n.amp : 0,
     values: values.map((v, i) => (i === 1 ? clamp(v + (n?.slide || 0)) : v)),
   });
@@ -373,6 +375,7 @@ function receive({ data: [s, a, b], target }) {
       write("maps", maps);
       learn = -1;
       id("learn").classList.remove("on");
+      adjust(maps[a], b / 127);
       msg("CC " + a + " gelernt");
       return;
     }
