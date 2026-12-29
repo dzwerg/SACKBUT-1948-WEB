@@ -19,7 +19,7 @@ function voice() {
   class Voice extends AudioWorkletProcessor {
     constructor() {
       super();
-      this.level = this.phase = this.lfo = this.noise = this.dc = 0;
+      this.level = this.phase = this.mod = this.lfo = this.noise = this.dc = 0;
       this.weights = new Float64Array(25);
       this.port.onmessage = ({ data }) => {
         if (data.rec !== undefined) {
@@ -81,13 +81,14 @@ function voice() {
           this.lfo = (this.lfo + 5.4 / s) % 1;
           this.noise += ((Math.random() * 2 - 1 - this.noise) * 350) / s;
           let angle = this.phase * 2 * Math.PI;
+          this.mod = (this.mod + (2 * f) / s) % 1;
           this.phase =
             (this.phase +
               (f / s) *
                 (1 +
                   0.024 * vib * Math.sin(6.283185 * this.lfo) +
                   hiss * 0.65 * this.noise +
-                  0.46 * fm * Math.sin(2 * angle))) %
+                  0.46 * fm * Math.sin(2 * Math.PI * this.mod))) %
             1;
           let prev = 0,
             cur = Math.sin(angle),
