@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Sackbut 1948 · Datenzwergs Edelschrott</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <div>
+        <small>DATENZWERGS EDELSCHROTT</small>
+        <h1>Sackbut <i>1948</i></h1>
+      </div>
+      <canvas width="440" height="172"></canvas>
+      <div class="tools">
+        <button id="midi">MIDI</button><button id="learn">Learn</button
+        ><button id="help">Teacher</button><button id="rec">● WAV</button
+        ><button id="panic">Panic</button>
+      </div>
+    </header>
+    <nav>
+      <select id="bank" aria-label="Klang"></select
+      ><button id="dice" title="Random Sound">⚄</button
+      ><button id="undo" disabled>Undo</button
+      ><button id="save">Speichern</button><button id="load">Import</button
+      ><button id="exp">Export</button
+      ><input id="file" type="file" hidden accept=".json" />
+    </nav>
+    <section>
+      <div id="dials"></div>
+      <article>
+        <small>XY · KLANGFELD</small>
+        <div id="pad"><b>HELL</b><em>WELLE →</em><u></u></div>
+      </article>
+    </section>
+    <aside>
+      <button id="minus">−</button><span id="oct"></span
+      ><button id="plus">+</button
+      ><output id="status">Bereit · Taste spielen</output
+      ><label><input id="mpe" type="checkbox" />MPE ±48</label>
+    </aside>
+    <div id="keys"></div>
+    <footer>IN MEMORIAM HUGH LE CAINE · 1914 – 1977</footer>
+  </main>
+  <dialog>
+    <button onclick="this.parentNode.close()">Schließen</button>
+    <h2>Teacher · Eine Stimme, zwei Hände</h2>
+    <p>
+      Le Caine baute 1945–48 ein Instrument, bei dem eine gehaltene Note formbar
+      blieb. Rechts spielte er Tonhöhe und Lautstärke, links veränderte er die
+      Wellenform. Diese freie Interpretation verbindet seine Ideen mit späteren
+      Formant- und Rauscheffekten.
+    </p>
+    <h3>01 · Eine Note biegen</h3>
+    Halte eine Taste. Ziehe seitlich für bis zu zwei Halbtöne, nach oben für
+    mehr Helligkeit. Ein druckfähiger Stift oder Touchsensor steuert die
+    Lautstärke. Ohne Druckdaten bestimmt die Anschlagposition den Pegel (unten
+    kräftiger). Ziehe mit der Maus bei gedrückter Umschalttaste vertikal für den
+    Pegel. Alternativ nutze Pegel oder MIDI CC7.
+    <h3>02 · Obertöne hören</h3>
+    Halte A auf der Computertastatur. Bewege das Klangfeld von links unten nach
+    rechts oben. Die Welle gewinnt gerade Teiltöne, der Tiefpass öffnet sich.
+    Drehe Tiefe auf und bewege Formant langsam. Du betonst jeweils andere
+    Teiltöne, während der Grundton bleibt.
+    <h3>03 · Übergänge spielen</h3>
+    Erhöhe Glide und wechsle zwischen zwei überlappenden Tasten. Vibrato bewegt
+    die Tonhöhe regelmäßig, Rausch unregelmäßig. FM moduliert schneller, Röhre
+    verdichtet den Klang. Anstieg und Ausklang formen Anfang und Ende.
+    <h3>04 · Bedienung</h3>
+    Regler nach oben ziehen oder Pfeiltasten verwenden. A W S E D F T G Z H U J
+    K spielen chromatisch (Y geht ebenfalls). ± wechselt die Oktave. Esc stoppt
+    alle Töne. ⚄ würfelt, Undo stellt den letzten Stand wieder her. Export
+    sichert den aktuellen Klang. WAV erneut drücken beendet die Aufnahme.
+    <p>
+      MIDI aktivieren, für Seaboard MPE Lower Zone einschalten. Learn drücken,
+      Regler wählen und CC senden. CC74 bleibt für Klangfarbe reserviert,
+      CC120/123 für Stopp. Doppelklick auf Learn löscht die Zuordnungen.
+    </p>
+    <small
+      >Quellen · Ingenium, Schaltplan 2025 und virtuelles Instrument · Gayle
+      Young, HughLeCaine.com</small
+    >
+  </dialog>
+  <script src="voice.js"></script>
+  <script src="app.js"></script>
+</html>
